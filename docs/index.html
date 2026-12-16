@@ -287,7 +287,8 @@
             <li><a id="dl-zip" href="#"><span>النسخة المحمولة دون تثبيت (.zip)</span><span>تحميل</span></a></li>
           </ul>
           <div class="note">
-            في حال ظهر تنبيه Windows SmartScreen لعدم وجود شهادة توقيع مدفوعة بعد، اضغط
+            تُوقَّع ملفات ويندوز الرسمية وفق <a href="#code-signing-policy" style="color: inherit; font-weight: 700;">سياسة توقيع الكود (SignPath Foundation)</a>.
+            وفي حال ظهر تنبيه Windows SmartScreen لإصدار جديد قبل اكتمال سمعة الشهادة، اضغط
             <strong>مزيد من المعلومات (More info)</strong> ثم <strong>التشغيل على أي حال (Run anyway)</strong>.
           </div>
         </div>
@@ -307,10 +308,50 @@
       </div>
     </section>
 
+    <section class="section" id="code-signing-policy">
+      <h2>سياسة توقيع الكود والخصوصية (Code Signing &amp; Privacy Policy)</h2>
+      <div class="download-grid">
+        <div class="card" dir="ltr" lang="en" style="text-align: left;">
+          <h3>Code Signing Policy</h3>
+          <p style="margin-bottom: 10px;">
+            Free code signing provided by
+            <a href="https://signpath.io/" target="_blank" rel="noopener">SignPath.io</a>,
+            certificate by
+            <a href="https://signpath.org/" target="_blank" rel="noopener">SignPath Foundation</a>.
+          </p>
+          <p style="margin-bottom: 8px;">
+            <strong>Team Roles:</strong>
+            Authors, Reviewers &amp; Approvers:
+            <a href="https://github.com/javamohammed" target="_blank" rel="noopener">@javamohammed</a>.
+            All external contributions are reviewed before merging, and every signed release requires manual approval.
+          </p>
+          <p>
+            <strong>Build System:</strong> Official release artifacts are built reproducibly from public source via
+            <a href="https://github.com/javamohammed/waraqa-desktop/actions" target="_blank" rel="noopener">GitHub Actions</a>.
+          </p>
+        </div>
+
+        <div class="card" id="privacy-policy" dir="ltr" lang="en" style="text-align: left;">
+          <h3>Privacy Policy</h3>
+          <p style="margin-bottom: 10px;">
+            This program will not transfer any information to other networked systems unless specifically requested
+            by the user or the person installing or operating it.
+          </p>
+          <p>
+            All PDF rendering, OCR recognition, and exports run 100% locally on the user's device with zero telemetry.
+            Network access occurs only when the user explicitly downloads open-source Waraqa ONNX model weights from
+            Hugging Face, verified via pinned SHA-256 checksums.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <p>
         تطبيق <strong>ورقة</strong> مرخّص بموجب رخصة Apache-2.0 — يعتمد على نماذج
-        <a href="https://huggingface.co/ieasybooks-org/waraqa" target="_blank" rel="noopener">ieasybooks-org/waraqa</a>.
+        <a href="https://huggingface.co/ieasybooks-org/waraqa" target="_blank" rel="noopener">ieasybooks-org/waraqa</a>
+        · <a href="#code-signing-policy">Code Signing Policy</a>
+        · <a href="#privacy-policy">Privacy Policy</a>
       </p>
     </footer>
   </div>

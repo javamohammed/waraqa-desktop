@@ -70,11 +70,22 @@ cargo test --workspace
 
 ---
 
-## سياسة توقيع الكود والخصوصية (Code Signing Policy & Privacy)
+## Code Signing Policy
 
-> Free code signing on Windows is provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
-* **الخصوصية (Privacy Policy):** يعمل تطبيق **ورقة** محلياً بنسبة 100% على جهاز المستخدم، ولا يرسل أي ملفات أو نصوص أو بيانات تتبع (Zero Telemetry) إلى أي خادم خارجي. الاتصال الشبكي الوحيد يكون بناءً على طلب المستخدم الصريح لتحميل أوزان نموذج `ieasybooks-org/waraqa` من Hugging Face مع التحقق الإلزامي ببصمة `SHA-256`.
-* **بناء الإصدارات (Trusted Build System):** تُبنى جميع الإصدارات الرسمية آلياً من الكود المصدري المفتوح عبر GitHub Actions ([.github/workflows/release.yml](.github/workflows/release.yml)) ولا تُرفع أي ملفات تنفيذية مبنية محلياً.
-* **أدوار الفريق (Team Roles):** يتولى مالك المستودع (Committer / Maintainer) مراجعة الكود واعتماد وسوم الإصدارات (`v*`) وطلبات التوقيع عبر SignPath.
+* **Committers & Reviewers:** [@javamohammed](https://github.com/javamohammed) (project maintainer; all pull requests from external contributors are reviewed before merging).
+* **Approvers:** [@javamohammed](https://github.com/javamohammed) (manual approval required for every release signing request).
+* **Trusted Build System:** Official release binaries and installers are built automatically from public source code via GitHub Actions ([.github/workflows/release.yml](.github/workflows/release.yml)).
+
+*(سياسة توقيع الكود: التوقيع المجاني على ويندوز مقدم من SignPath.io بشهادة من SignPath Foundation، وتُبنى جميع الإصدارات الرسمية آلياً من الكود المفتوح عبر GitHub Actions.)*
+
+## Privacy Policy
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+* **100% Offline OCR:** All PDF rendering, layout analysis, OCR recognition, and document export happen locally on the user's device. No documents, extracted text, analytics, or telemetry are ever transmitted.
+* **User-Requested Model Downloads:** The only network requests occur when the user explicitly clicks download in the Models tab (or runs `waraqa-cli models download`) to fetch open-source ONNX weights from Hugging Face (`ieasybooks-org/waraqa`), verified with pinned `SHA-256` checksums.
+
+*(سياسة الخصوصية: يعمل تطبيق ورقة محلياً بالكامل بنسبة 100% دون إرسال أي ملفات أو بيانات تتبع، والاتصال الشبكي الوحيد يكون عند طلب المستخدم الصريح تحميل أوزان نموذج Waraqa مع التحقق الإلزامي ببصمة SHA-256.)*
 
