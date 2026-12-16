@@ -3,11 +3,11 @@ PackageIdentifier: Waraqa.Desktop
 PackageVersion: 0.1.0
 PackageLocale: en-US
 Publisher: Waraqa Contributors
-PublisherUrl: https://github.com/<OWNER>/<REPO>
+PublisherUrl: https://github.com/javamohammed/waraqa-desktop
 PackageName: Waraqa
-PackageUrl: https://github.com/<OWNER>/<REPO>
+PackageUrl: https://github.com/javamohammed/waraqa-desktop
 License: Apache-2.0
-LicenseUrl: https://github.com/<OWNER>/<REPO>/blob/main/LICENSE
+LicenseUrl: https://github.com/javamohammed/waraqa-desktop/blob/main/LICENSE
 ShortDescription: Offline Arabic Book OCR Studio powered by Waraqa ONNX models (Rust + Tauri v2).
 Description: >-
   Waraqa (ورقة) is a fast, 100% offline cross-platform desktop application in Rust

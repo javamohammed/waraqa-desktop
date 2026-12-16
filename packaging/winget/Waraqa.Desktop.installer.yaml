@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
-# Replace <OWNER>/<REPO> and <SHA256_FROM_RELEASE> after publishing your GitHub Release v0.1.0.
+# Replace <SHA256_FROM_SHA256SUMS_TXT> after GitHub Release v0.1.0 finishes building.
 PackageIdentifier: Waraqa.Desktop
 PackageVersion: 0.1.0
 InstallerLocale: en-US
@@ -9,7 +9,7 @@ Scope: user
 UpgradeBehavior: install
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/<OWNER>/<REPO>/releases/download/v0.1.0/Waraqa_0.1.0_x64-setup.exe
+    InstallerUrl: https://github.com/javamohammed/waraqa-desktop/releases/download/v0.1.0/Waraqa_0.1.0_x64-setup.exe
     InstallerSha256: <SHA256_FROM_SHA256SUMS_TXT>
 ManifestType: installer
 ManifestVersion: 1.6.0
