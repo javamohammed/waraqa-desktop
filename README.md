@@ -67,3 +67,14 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
+
+---
+
+## سياسة توقيع الكود والخصوصية (Code Signing Policy & Privacy)
+
+> Free code signing on Windows is provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+* **الخصوصية (Privacy Policy):** يعمل تطبيق **ورقة** محلياً بنسبة 100% على جهاز المستخدم، ولا يرسل أي ملفات أو نصوص أو بيانات تتبع (Zero Telemetry) إلى أي خادم خارجي. الاتصال الشبكي الوحيد يكون بناءً على طلب المستخدم الصريح لتحميل أوزان نموذج `ieasybooks-org/waraqa` من Hugging Face مع التحقق الإلزامي ببصمة `SHA-256`.
+* **بناء الإصدارات (Trusted Build System):** تُبنى جميع الإصدارات الرسمية آلياً من الكود المصدري المفتوح عبر GitHub Actions ([.github/workflows/release.yml](.github/workflows/release.yml)) ولا تُرفع أي ملفات تنفيذية مبنية محلياً.
+* **أدوار الفريق (Team Roles):** يتولى مالك المستودع (Committer / Maintainer) مراجعة الكود واعتماد وسوم الإصدارات (`v*`) وطلبات التوقيع عبر SignPath.
+

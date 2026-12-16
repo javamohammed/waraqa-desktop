@@ -90,7 +90,8 @@ jobs:
           if ($tagVer -notmatch '^\d+\.\d+\.\d+') { $tagVer = "0.1.0" }
           ./scripts/package-portable-win.ps1 -Version $tagVer
 
-      - name: Upload Windows artifacts
+      - name: Upload Windows artifacts (unsigned)
+        id: upload-windows-unsigned
         if: matrix.os == 'windows-latest'
         uses: actions/upload-artifact@v4
         with:
@@ -100,6 +101,28 @@ jobs:
             target/release/bundle/msi/*.msi
             dist-releases/*.zip
             target/release/waraqa-cli.exe
+
+      - name: Sign Windows artifacts with SignPath Foundation (when configured)
+        id: signpath
+        if: matrix.os == 'windows-latest' && startsWith(github.ref, 'refs/tags/v') && env.SIGNPATH_CONFIGURED == 'true'
+        env:
+          SIGNPATH_CONFIGURED: ${{ secrets.SIGNPATH_API_TOKEN != '' && vars.SIGNPATH_ORGANIZATION_ID != '' && vars.SIGNPATH_PROJECT_SLUG != '' }}
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ steps.upload-windows-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-windows
+
+      - name: Upload signed Windows artifacts
+        if: matrix.os == 'windows-latest' && steps.signpath.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: waraqa-windows-x64-signed
+          path: signed-windows/**
 
       - name: Upload Linux artifacts
         if: matrix.os == 'ubuntu-22.04'
@@ -123,10 +146,19 @@ jobs:
         with:
           path: release-assets
 
-      - name: Flatten release assets and generate SHA256SUMS.txt
+      - name: Flatten release assets (preferring signed Windows binaries) and generate SHA256SUMS.txt
         run: |
           mkdir -p dist-publish
-          find release-assets -type f -exec cp {} dist-publish/ \;
+          if [ -d "release-assets/waraqa-windows-x64-signed" ]; then
+            echo "Using SignPath-signed Windows artifacts"
+            find release-assets/waraqa-windows-x64-signed -type f -exec cp {} dist-publish/ \;
+          elif [ -d "release-assets/waraqa-windows-x64" ]; then
+            echo "Using unsigned Windows artifacts"
+            find release-assets/waraqa-windows-x64 -type f -exec cp {} dist-publish/ \;
+          fi
+          if [ -d "release-assets/waraqa-linux-x64" ]; then
+            find release-assets/waraqa-linux-x64 -type f -exec cp {} dist-publish/ \;
+          fi
           cd dist-publish
           sha256sum * > SHA256SUMS.txt
           ls -lh
@@ -148,7 +180,7 @@ jobs:
               - المثبّت السريع (موصى به): `Waraqa_*_x64-setup.exe` (يدعم العربية والإنجليزية، ومكتبتا `ONNX Runtime` و`PDFium` مضمّنتان داخلياً)
               - مثبّت MSI: `Waraqa_*_x64_en-US.msi`
               - النسخة المحمولة دون تثبيت: `waraqa-*-windows-x64-portable.zip`
-              - *(ملاحظة: في حال ظهور تنبيه Windows SmartScreen لعدم وجود شهادة توقيع مدفوعة بعد، اضغط «مزيد من المعلومات / More info» ثم «التشغيل على أي حال / Run anyway»)*
+              - *(ملاحظة: قبل تفعيل شهادة SignPath، قد يظهر تنبيه Windows SmartScreen؛ اضغط «مزيد من المعلومات / More info» ثم «التشغيل على أي حال / Run anyway»)*
             - **لينكس (Linux x64):**
               - `*.AppImage` (تعمل على أغلب التوزيعات: `chmod +x Waraqa*.AppImage && ./Waraqa*.AppImage`)
               - `*.deb` لتوزيعات Ubuntu / Debian (`sudo apt install ./Waraqa*.deb`)

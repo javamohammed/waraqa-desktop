@@ -39,8 +39,16 @@ git push origin v0.1.0
 
 ---
 
-## الخطوة 4: إزالة تحذير Windows SmartScreen مجاناً (للمشاريع مفتوحة المصدر)
-* بعد نشر المستودع العام على GitHub، يمكنك التقديم على [SignPath Foundation](https://signpath.org/foundation) للحصول على شهادة توقيع رقمي مجانية لمشاريع المصدر المفتوح وإضافتها كخطوة توقيع داخل `.github/workflows/release.yml`.
+## الخطوة 4: تفعيل التوقيع الرقمي المجاني من SignPath Foundation (لإزالة تحذير SmartScreen)
+تمت تهيئة **سياسة التوقيع** في `README.md` وربط `signpath/github-action-submit-signing-request@v3` تلقائياً داخل `.github/workflows/release.yml`:
+1. بعد رفع المستودع العام على GitHub، قدّم طلباً مجانياً في [SignPath Foundation](https://signpath.org/foundation).
+2. بعد الموافقة، أضف القيم التالية في إعدادات المستودع على GitHub (**Settings → Secrets and variables → Actions**):
+   * **Secret:** `SIGNPATH_API_TOKEN`
+   * **Variables:**
+     * `SIGNPATH_ORGANIZATION_ID`
+     * `SIGNPATH_PROJECT_SLUG`
+     * `SIGNPATH_POLICY_SLUG` *(اختياري — الافتراضي `release-signing`)*
+3. بمجرد إضافة هذه القيم، سيقوم كل إصدار جديد (`git tag v0.1.1 && git push origin v0.1.1`) بتوقيع ملفات `.exe` و`.msi` و`.zip` تلقائياً قبل نشرها في GitHub Releases.
 
 ---
 
