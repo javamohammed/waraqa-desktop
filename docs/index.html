@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ورقة (Waraqa) — تحويل الكتب العربية المصورة محلياً بالذكاء الاصطناعي</title>
+  <meta name="description" content="تطبيق مكتبي مفتوح المصدر بلغة Rust لويندوز ولينكس لتحويل ملفات PDF العربية المصورة (الحديثة والتراثية) إلى Word وEPUB وMarkdown وHTML وSearchable PDF دون إنترنت." />
+  <style>
+    :root {
+      --bg: #f6f2e8;
+      --surface: #ffffff;
+      --surface-alt: #fbf9f3;
+      --border: #e4dccb;
+      --ink: #1c1917;
+      --muted: #645c52;
+      --primary: #14533f;
+      --primary-hover: #0d3b2c;
+      --accent: #b45309;
+      font-family: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #faf6ee;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .hero {
+      text-align: center;
+      padding: 52px 16px 40px;
+    }
+    .pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 auto 14px;
+      max-width: 760px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.35;
+      color: var(--primary);
+    }
+    .hero p {
+      margin: 0 auto 28px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .section {
+      margin-top: 44px;
+    }
+    .section h2 {
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      color: var(--primary);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .formats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .format-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .dl-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dl-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .dl-list a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    code {
+      background: #efeae0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      direction: ltr;
+      display: inline-block;
+    }
+    .note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 13.5px;
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">و</div>
+        <div>
+          <strong>ورقة (Waraqa)</strong>
+          <div style="font-size: 12.5px; color: var(--muted);">مفتوح المصدر · Rust · Windows & Linux</div>
+        </div>
+      </a>
+      <div class="cta-row">
+        <a class="btn btn-outline" id="repo-link" href="#downloads">المستودع على GitHub</a>
+        <a class="btn btn-primary" href="#downloads">تحميل مجاني</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="pill" id="release-badge">مفتوح المصدر (Apache-2.0) · يعمل 100% دون إنترنت</div>
+      <h1>حوّل كتبك العربية المصوّرة إلى نصوص ومستندات احترافية على جهازك</h1>
+      <p>
+        تطبيق <strong>ورقة</strong> مبني بالكامل بلغة <strong>Rust</strong> بالاعتماد على نموذج
+        <strong>Waraqa</strong> المفتوح المصدر؛ يقرأ الكتب العربية الحديثة والتراثية بالتشكيل الكامل،
+        ويميز المتن والشرح والحواشي وأبيات الشعر، ويصدّر إلى 8 صيغ مختلفة على المعالج العادي CPU دون الحاجة لبطاقة رسوميات.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="win-primary" href="#downloads">تحميل لويندوز (Windows x64)</a>
+        <a class="btn btn-accent" id="linux-primary" href="#downloads">تحميل للينكس (Linux x64)</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>لماذا تطبيق ورقة؟</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>مخصص للكتب العربية والتراثية</h3>
+          <p>يحافظ على التشكيل، التفريق الدقيق بين (ي/ى و ة/ه)، والرموز القرآنية والتراثية (﴾ ﴿ ﷺ)، مع تمييز المتن والشرح والهوامش.</p>
+        </div>
+        <div class="card">
+          <h3>خصوصية تامة 100% دون إنترنت</h3>
+          <p>يعمل محلياً بالكامل على جهازك عبر ONNX Runtime وPDFium؛ ملفاتك وكتبك لا تغادر حاسوبك أبداً.</p>
+        </div>
+        <div class="card">
+          <h3>مراجعة وتعديل جنباً إلى جنب</h3>
+          <p>عاين صورة الصفحة المصوّرة بجانب النص المستخرج، صحّح أي كلمة قبل التصدير، ثم صدّر لجميع الصيغ بضغطة زر.</p>
+        </div>
+        <div class="card">
+          <h3>مصمم للكتب الضخمة</h3>
+          <p>معالجة متوازية، فصل الصفحات المزدوجة بالترتيب العربي RTL، وحفظ التقدم التدريجي (Checkpoint) لاستئناف التحويل في أي وقت.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>صيغ التصدير الثمانية المدعومة أصلياً (RTL)</h2>
+      <div class="formats">
+        <span class="format-tag">Word (.docx)</span>
+        <span class="format-tag">EPUB 3 عربي (.epub)</span>
+        <span class="format-tag">PDF قابل للبحث (.pdf)</span>
+        <span class="format-tag">Markdown (.md)</span>
+        <span class="format-tag">صفحة ويب عربية (.html)</span>
+        <span class="format-tag">نص عادي (.txt)</span>
+        <span class="format-tag">Document AST (.json)</span>
+        <span class="format-tag">JSON Lines (.jsonl)</span>
+      </div>
+    </section>
+
+    <section class="section" id="downloads">
+      <h2>التحميل والتثبيت</h2>
+      <div class="download-grid">
+        <div class="card">
+          <h3>ويندوز (Windows 10 / 11 x64)</h3>
+          <p>مكتبتا ONNX Runtime وPDFium مدمجتان داخل الحزمة — لا يحتاج أي إعداد مسبق.</p>
+          <ul class="dl-list" id="win-downloads">
+            <li><a id="dl-nsis" href="#"><span>مثبّت ويندوز السريع (.exe — عربي/إنجليزي)</span><span>تحميل</span></a></li>
+            <li><a id="dl-msi" href="#"><span>مثبّت Windows Installer (.msi)</span><span>تحميل</span></a></li>
+            <li><a id="dl-zip" href="#"><span>النسخة المحمولة دون تثبيت (.zip)</span><span>تحميل</span></a></li>
+          </ul>
+          <div class="note">
+            في حال ظهر تنبيه Windows SmartScreen لعدم وجود شهادة توقيع مدفوعة بعد، اضغط
+            <strong>مزيد من المعلومات (More info)</strong> ثم <strong>التشغيل على أي حال (Run anyway)</strong>.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>لينكس (Linux x64)</h3>
+          <p>حزم جاهزة لمعظم التوزيعات مع تضمين كامل للمكتبات الأصلية.</p>
+          <ul class="dl-list" id="linux-downloads">
+            <li><a id="dl-appimage" href="#"><span>AppImage (تعمل على أغلب التوزيعات)</span><span>تحميل</span></a></li>
+            <li><a id="dl-deb" href="#"><span>حزمة Ubuntu / Debian (.deb)</span><span>تحميل</span></a></li>
+            <li><a id="dl-rpm" href="#"><span>حزمة Fedora / RHEL (.rpm)</span><span>تحميل</span></a></li>
+          </ul>
+          <p style="margin-top: 12px;">
+            لتشغيل AppImage: <code>chmod +x Waraqa*.AppImage &amp;&amp; ./Waraqa*.AppImage</code>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        تطبيق <strong>ورقة</strong> مرخّص بموجب رخصة Apache-2.0 — يعتمد على نماذج
+        <a href="https://huggingface.co/ieasybooks-org/waraqa" target="_blank" rel="noopener">ieasybooks-org/waraqa</a>.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Optional: set your GitHub "OWNER/REPO" here if hosting outside GitHub Pages (e.g. Netlify).
+    const MANUAL_GITHUB_REPO = "";
+
+    function detectRepo() {
+      if (MANUAL_GITHUB_REPO) return MANUAL_GITHUB_REPO;
+      const host = window.location.hostname;
+      if (host.endsWith(".github.io")) {
+        const owner = host.replace(".github.io", "");
+        const repo = window.location.pathname.split("/").filter(Boolean)[0];
+        if (owner && repo) return `${owner}/${repo}`;
+      }
+      return "";
+    }
+
+    async function hydrateDownloads() {
+      const repo = detectRepo();
+      if (!repo) return;
+      const repoUrl = `https://github.com/${repo}`;
+      const releasesUrl = `${repoUrl}/releases/latest`;
+      document.getElementById("repo-link").href = repoUrl;
+      for (const id of ["win-primary", "linux-primary", "dl-nsis", "dl-msi", "dl-zip", "dl-appimage", "dl-deb", "dl-rpm"]) {
+        document.getElementById(id).href = releasesUrl;
+      }
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+        if (!res.ok) return;
+        const rel = await res.json();
+        if (rel.tag_name) {
+          document.getElementById("release-badge").textContent =
+            `الإصدار ${rel.tag_name} · مفتوح المصدر (Apache-2.0) · يعمل 100% دون إنترنت`;
+        }
+        const assets = rel.assets || [];
+        const pick = (fn) => assets.find((a) => fn(a.name.toLowerCase()));
+        const bind = (id, asset) => {
+          if (asset) document.getElementById(id).href = asset.browser_download_url;
+        };
+        const nsis = pick((n) => n.endsWith("-setup.exe"));
+        const msi = pick((n) => n.endsWith(".msi"));
+        const zip = pick((n) => n.endsWith("portable.zip"));
+        const appimg = pick((n) => n.endsWith(".appimage"));
+        const deb = pick((n) => n.endsWith(".deb"));
+        const rpm = pick((n) => n.endsWith(".rpm"));
+
+        bind("dl-nsis", nsis);
+        bind("win-primary", nsis || msi || zip);
+        bind("dl-msi", msi);
+        bind("dl-zip", zip);
+        bind("dl-appimage", appimg);
+        bind("linux-primary", appimg || deb);
+        bind("dl-deb", deb);
+        bind("dl-rpm", rpm);
+      } catch (_) {}
+    }
+
+    hydrateDownloads();
+  </script>
+</body>
+</html>

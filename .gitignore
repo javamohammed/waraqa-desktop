@@ -1,0 +1,25 @@
+# Rust / Cargo
+/target
+**/*.rs.bk
+
+# Frontend / Node
+node_modules/
+dist/
+apps/desktop/dist/
+apps/desktop/node_modules/
+
+# Native runtime libraries (fetched via scripts/fetch-native-libs.*)
+libs/
+apps/desktop/src-tauri/resources/native/
+dist-releases/
+
+# Downloaded Waraqa ONNX model cache
+models-cache/
+*.onnx
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

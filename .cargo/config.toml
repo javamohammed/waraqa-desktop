@@ -1,0 +1,5 @@
+# Use Rust's bundled LLD linker on Windows MSVC targets for faster linking
+# and to avoid PE corruption bugs present in older MSVC link.exe toolchains (e.g. VS 2017).
+[target.x86_64-pc-windows-msvc]
+linker = "scripts/rust-lld-win.cmd"
+rustflags = ["-C", "linker-flavor=lld-link"]

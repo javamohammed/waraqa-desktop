@@ -1,0 +1,22 @@
+[package]
+name = "waraqa-exporters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Multi-format Arabic RTL document exporters (MD, TXT, HTML, DOCX, EPUB, Searchable PDF, JSON/JSONL)."
+
+[dependencies]
+flate2.workspace = true
+image.workspace = true
+pdf-writer.workspace = true
+pdfium-render.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+unicode-bidi.workspace = true
+waraqa-ocr-core.workspace = true
+waraqa-pdf-engine.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

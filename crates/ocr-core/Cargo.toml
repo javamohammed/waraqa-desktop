@@ -1,0 +1,18 @@
+[package]
+name = "waraqa-ocr-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Core Arabic OCR engine, Waraqa ONNX model management, and Document AST."
+
+[dependencies]
+dirs.workspace = true
+image.workspace = true
+ort.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+waraqa.workspace = true

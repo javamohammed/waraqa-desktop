@@ -1,0 +1,28 @@
+[package]
+name = "waraqa-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Waraqa (ورقة) cross-platform Arabic OCR desktop application."
+
+[lib]
+name = "waraqa_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+# Embeds `frontendDist` (`../dist`) inside the binary for standalone execution.
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+base64 = "0.22"
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+waraqa-ocr-core.workspace = true
+waraqa-pdf-engine.workspace = true
+waraqa-exporters.workspace = true

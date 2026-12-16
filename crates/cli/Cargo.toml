@@ -1,0 +1,18 @@
+[package]
+name = "waraqa-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Command-line interface for Waraqa Arabic PDF OCR."
+
+[[bin]]
+name = "waraqa-cli"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+waraqa-ocr-core.workspace = true
+waraqa-pdf-engine.workspace = true
+waraqa-exporters.workspace = true

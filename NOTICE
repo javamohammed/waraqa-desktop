@@ -1,0 +1,23 @@
+Waraqa Desktop OCR (ورقة)
+Copyright 2026 Waraqa Desktop Contributors
+
+This software is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Open-Source Attributions:
+-------------------------------------
+1. Waraqa OCR Models & Rust Library (`ieasybooks-org/waraqa`, `ieasybooks/waraqa-rs`, `ieasybooks/waraqa`)
+   Copyright iEasyBooks — Apache-2.0 License
+   https://huggingface.co/ieasybooks-org/waraqa
+   https://github.com/ieasybooks/waraqa-rs
+
+2. ONNX Runtime
+   Copyright Microsoft Corporation — MIT License
+   https://github.com/microsoft/onnxruntime
+
+3. PDFium & Prebuilt Binaries (`bblanchon/pdfium-binaries`)
+   Copyright Google / Chromium Authors — Apache-2.0 / BSD-3-Clause License
+   https://pdfium.googlesource.com/pdfium/
+
+4. Tauri Framework
+   Copyright The Tauri Programme within The Commons Conservancy — Apache-2.0 / MIT License
+   https://tauri.app/
