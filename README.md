@@ -70,15 +70,15 @@ cargo test --workspace
 
 ---
 
-## Code Signing Policy
+## التثبيت والتحقق من النسخ (Distribution & Build Verification)
 
-Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-
-* **Committers & Reviewers:** [@javamohammed](https://github.com/javamohammed) (project maintainer; all pull requests from external contributors are reviewed before merging).
-* **Approvers:** [@javamohammed](https://github.com/javamohammed) (manual approval required for every release signing request).
-* **Trusted Build System:** Official release binaries and installers are built automatically from public source code via GitHub Actions ([.github/workflows/release.yml](.github/workflows/release.yml)).
-
-*(سياسة توقيع الكود: التوقيع المجاني على ويندوز مقدم من SignPath.io بشهادة من SignPath Foundation، وتُبنى جميع الإصدارات الرسمية آلياً من الكود المفتوح عبر GitHub Actions.)*
+* **التحميل المباشر (Windows & Linux):** تتوفر جميع الحزم الجاهزة مع بصمات التحقق `SHA256SUMS.txt` في صفحة [GitHub Releases](https://github.com/javamohammed/waraqa-desktop/releases/latest) وعلى [الموقع الرسمي](https://javamohammed.github.io/waraqa-desktop/).
+* **Microsoft Store (ويندوز — حزمة MSIX موقّعة من مايكروسوفت):** صفحة المتجر [Waraqa - Arabic Book OCR (`9NRZGZVFF83W`)](https://apps.microsoft.com/detail/9NRZGZVFF83W).
+* **Winget (مدير حزم ويندوز):**
+  ```powershell
+  winget install Waraqa.Desktop
+  ```
+* **شفافية البناء (Trusted Build System):** تُبنى جميع الإصدارات الرسمية آلياً من الكود المصدري المفتوح عبر GitHub Actions ([.github/workflows/release.yml](.github/workflows/release.yml)) مع نشر ملف `SHA256SUMS.txt` للتحقق من سلامة كل حزمة.
 
 ## Privacy Policy
 
