@@ -13,6 +13,9 @@
   </p>
 
   <p>
+    <a href="https://apps.microsoft.com/detail/9NRZGZVFF83W">
+      <img src="https://img.shields.io/badge/Microsoft%20Store-Available%20Now-0067b8?style=for-the-badge&logo=microsoft&logoColor=white" alt="Available on Microsoft Store" />
+    </a>
     <a href="https://github.com/javamohammed/waraqa-desktop/releases/latest">
       <img src="https://img.shields.io/github/v/release/javamohammed/waraqa-desktop?style=for-the-badge&color=14533f&label=Release" alt="Latest Release" />
     </a>
@@ -119,12 +122,12 @@
 
 | الطريقة | الوصف | الرابط / الأمر |
 | :--- | :--- | :--- |
-| **Microsoft Store** | حزمة `MSIX` موقّعة رسمياً من مايكروسوفت مع تحديثات تلقائية | [صفحة التطبيق (`9NRZGZVFF83W`)](https://apps.microsoft.com/detail/9NRZGZVFF83W) |
-| **Winget** | التثبيت والتحديث السريع من سطر الأوامر | `winget install Waraqa.Desktop` |
+| **Microsoft Store (موصى به)** | حزمة `MSIX` موقّعة رسمياً من مايكروسوفت بدون أي تحذير SmartScreen ومع تحديثات تلقائية | [التثبيت من Microsoft Store (`9NRZGZVFF83W`)](https://apps.microsoft.com/detail/9NRZGZVFF83W) |
+| **Winget** | التثبيت والتحديث السريع من سطر الأوامر *(قيد موافقة المشرفين في [#508628](https://github.com/microsoft/winget-pkgs/pull/508628))* | `winget install Waraqa.Desktop` |
 | **مثبّت ويندوز (NSIS)** | مثبّت سريع بواجهة عربية وإنجليزية | [تحميل `.exe` من أحدث إصدار](https://github.com/javamohammed/waraqa-desktop/releases/latest) |
 | **حزمة MSI / نسخة محمولة** | مثبّت `.msi` أو نسخة `.zip` تعمل مباشرة دون تثبيت | [جميع ملفات الإصدار + `SHA256SUMS.txt`](https://github.com/javamohammed/waraqa-desktop/releases/latest) |
 
-> **ملاحظة حول Windows SmartScreen:** عند تشغيل المثبّت المباشر من GitHub، إن ظهر تنبيه SmartScreen اضغط **مزيد من المعلومات (More info)** ثم **التشغيل على أي حال (Run anyway)**، ويمكنك التحقق من سلامة أي ملف بمقارنة بصمته في `SHA256SUMS.txt`.
+> **ملاحظة حول Windows SmartScreen:** التثبيت عبر **Microsoft Store** موقّع رسمياً من مايكروسوفت دون أي تنبيهات. أما عند تشغيل المثبّت المباشر من GitHub إن ظهر تنبيه SmartScreen، اضغط **مزيد من المعلومات (More info)** ثم **التشغيل على أي حال (Run anyway)**، ويمكنك التحقق من سلامة أي ملف بمقارنة بصمته في `SHA256SUMS.txt`.
 
 ### لينكس (`Linux x64`)
 

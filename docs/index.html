@@ -104,11 +104,36 @@
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
+    .btn-store { background: #0067b8; color: #ffffff; }
+    .btn-store:hover { background: #005499; }
     .btn-accent { background: var(--accent); color: #ffffff; }
     .btn-outline {
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--border);
+    }
+    .hero-preview {
+      margin: 32px auto 0;
+      max-width: 920px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 44px rgba(20, 83, 63, 0.12);
+      background: var(--surface);
+    }
+    .hero-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .dl-list a.dl-featured {
+      background: #e6f4ee;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .dl-list a.dl-featured:hover {
+      background: var(--primary);
+      color: #ffffff;
     }
     .section {
       margin-top: 44px;
@@ -221,12 +246,12 @@
       </a>
       <div class="cta-row">
         <a class="btn btn-outline" id="repo-link" href="#downloads">المستودع على GitHub</a>
-        <a class="btn btn-primary" href="#downloads">تحميل مجاني</a>
+        <a class="btn btn-store" href="https://apps.microsoft.com/detail/9NRZGZVFF83W" target="_blank" rel="noopener">Microsoft Store</a>
       </div>
     </header>
 
     <section class="hero">
-      <div class="pill" id="release-badge">مفتوح المصدر (Apache-2.0) · يعمل 100% دون إنترنت</div>
+      <div class="pill" id="release-badge">متاح الآن على Microsoft Store · مفتوح المصدر (Apache-2.0) · 100% دون إنترنت</div>
       <h1>حوّل كتبك العربية المصوّرة إلى نصوص ومستندات احترافية على جهازك</h1>
       <p>
         تطبيق <strong>ورقة</strong> مبني بالكامل بلغة <strong>Rust</strong> بالاعتماد على نموذج
@@ -234,8 +259,12 @@
         ويميز المتن والشرح والحواشي وأبيات الشعر، ويصدّر إلى 8 صيغ مختلفة على المعالج العادي CPU دون الحاجة لبطاقة رسوميات.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" id="win-primary" href="#downloads">تحميل لويندوز (Windows x64)</a>
+        <a class="btn btn-store" id="win-store-primary" href="https://apps.microsoft.com/detail/9NRZGZVFF83W" target="_blank" rel="noopener">تحميل من Microsoft Store (ويندوز — موقّع)</a>
         <a class="btn btn-accent" id="linux-primary" href="#downloads">تحميل للينكس (Linux x64)</a>
+        <a class="btn btn-outline" href="#downloads">خيارات تحميل أخرى</a>
+      </div>
+      <div class="hero-preview">
+        <img src="assets/screenshot-convert-ar.png" alt="واجهة تطبيق ورقة للتحويل الضوئي للكتب العربية" loading="lazy" />
       </div>
     </section>
 
@@ -282,18 +311,19 @@
           <h3>ويندوز (Windows 10 / 11 x64)</h3>
           <p>مكتبتا ONNX Runtime وPDFium مدمجتان داخل الحزمة — لا يحتاج أي إعداد مسبق.</p>
           <ul class="dl-list" id="win-downloads">
-            <li><a id="dl-msstore" href="https://apps.microsoft.com/detail/9NRZGZVFF83W" target="_blank" rel="noopener"><span>Microsoft Store (حزمة MSIX — موقّعة مع تحديث تلقائي)</span><span>المتجر</span></a></li>
+            <li><a class="dl-featured" id="dl-msstore" href="https://apps.microsoft.com/detail/9NRZGZVFF83W" target="_blank" rel="noopener"><span>Microsoft Store (موصى به — موقّع من مايكروسوفت وتحديث تلقائي)</span><span>تثبيت</span></a></li>
             <li><a id="dl-nsis" href="#"><span>مثبّت ويندوز السريع (.exe — عربي/إنجليزي)</span><span>تحميل</span></a></li>
             <li><a id="dl-msi" href="#"><span>مثبّت Windows Installer (.msi)</span><span>تحميل</span></a></li>
             <li><a id="dl-zip" href="#"><span>النسخة المحمولة دون تثبيت (.zip)</span><span>تحميل</span></a></li>
           </ul>
           <p style="margin-top: 12px;">
-            أو عبر Winget: <code>winget install Waraqa.Desktop</code>
+            أو عبر Winget (قيد الاعتماد في <code>#508628</code>): <code>winget install Waraqa.Desktop</code>
           </p>
           <div class="note">
-            في حال ظهر تنبيه Windows SmartScreen عند تشغيل المثبّت المباشر من GitHub، اضغط
+            التثبيت عبر <strong>Microsoft Store</strong> موقّع رسمياً من مايكروسوفت دون أي تحذيرات أمان.
+            أما عند تشغيل المثبّت المباشر من GitHub إن ظهر تنبيه SmartScreen، اضغط
             <strong>مزيد من المعلومات (More info)</strong> ثم <strong>التشغيل على أي حال (Run anyway)</strong>،
-            ويمكنك التحقق من سلامة الحزمة عبر ملف <code>SHA256SUMS.txt</code> في صفحة الإصدار.
+            ويمكنك التحقق من سلامة الحزمة عبر ملف <code>SHA256SUMS.txt</code>.
           </div>
         </div>
 
@@ -380,7 +410,7 @@
       const repoUrl = `https://github.com/${repo}`;
       const releasesUrl = `${repoUrl}/releases/latest`;
       document.getElementById("repo-link").href = repoUrl;
-      for (const id of ["win-primary", "linux-primary", "dl-nsis", "dl-msi", "dl-zip", "dl-appimage", "dl-deb", "dl-rpm"]) {
+      for (const id of ["linux-primary", "dl-nsis", "dl-msi", "dl-zip", "dl-appimage", "dl-deb", "dl-rpm"]) {
         document.getElementById(id).href = releasesUrl;
       }
 
@@ -390,7 +420,7 @@
         const rel = await res.json();
         if (rel.tag_name) {
           document.getElementById("release-badge").textContent =
-            `الإصدار ${rel.tag_name} · مفتوح المصدر (Apache-2.0) · يعمل 100% دون إنترنت`;
+            `متاح على Microsoft Store · الإصدار ${rel.tag_name} · مفتوح المصدر (Apache-2.0) · 100% دون إنترنت`;
         }
         const assets = rel.assets || [];
         const pick = (fn) => assets.find((a) => fn(a.name.toLowerCase()));
@@ -405,7 +435,6 @@
         const rpm = pick((n) => n.endsWith(".rpm"));
 
         bind("dl-nsis", nsis);
-        bind("win-primary", nsis || msi || zip);
         bind("dl-msi", msi);
         bind("dl-zip", zip);
         bind("dl-appimage", appimg);

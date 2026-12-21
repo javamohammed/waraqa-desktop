@@ -90,6 +90,15 @@ jobs:
           if ($tagVer -notmatch '^\d+\.\d+\.\d+') { $tagVer = "0.1.0" }
           ./scripts/package-portable-win.ps1 -Version $tagVer
 
+      - name: Build Microsoft Store MSIX package (unsigned for Partner Center)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          $tagVer = "${{ github.ref_name }}" -replace '^v', ''
+          if ($tagVer -notmatch '^\d+\.\d+\.\d+') { $tagVer = "0.1.0" }
+          $msixVer = if ($tagVer -match '^\d+\.\d+\.\d+\.\d+$') { $tagVer } else { "$tagVer.0" }
+          ./scripts/package-msix-win.ps1 -Version $msixVer
+
       - name: Upload Windows artifacts (unsigned)
         id: upload-windows-unsigned
         if: matrix.os == 'windows-latest'
@@ -101,6 +110,14 @@ jobs:
             target/release/bundle/msi/*.msi
             dist-releases/*.zip
             target/release/waraqa-cli.exe
+
+      - name: Upload Microsoft Store MSIX artifact
+        if: matrix.os == 'windows-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: waraqa-windows-x64-msix
+          path: |
+            dist-releases/*.msix
 
       - name: Sign Windows artifacts with SignPath Foundation (when configured)
         id: signpath
@@ -156,6 +173,9 @@ jobs:
             echo "Using unsigned Windows artifacts"
             find release-assets/waraqa-windows-x64 -type f -exec cp {} dist-publish/ \;
           fi
+          if [ -d "release-assets/waraqa-windows-x64-msix" ]; then
+            find release-assets/waraqa-windows-x64-msix -type f -exec cp {} dist-publish/ \;
+          fi
           if [ -d "release-assets/waraqa-linux-x64" ]; then
             find release-assets/waraqa-linux-x64 -type f -exec cp {} dist-publish/ \;
           fi
@@ -176,11 +196,13 @@ jobs:
             تطبيق مكتبي مفتوح المصدر بلغة **Rust** لتحويل ملفات PDF العربية المصورة (الحديثة والتراثية) إلى 8 صيغ مختلفة محلياً 100% دون إنترنت باستخدام نموذج **[ieasybooks-org/waraqa](https://huggingface.co/ieasybooks-org/waraqa)**.
 
             ### التحميل والتثبيت
-            - **ويندوز (Windows x64):**
-              - المثبّت السريع (موصى به): `Waraqa_*_x64-setup.exe` (يدعم العربية والإنجليزية، ومكتبتا `ONNX Runtime` و`PDFium` مضمّنتان داخلياً)
+            - **ويندوز (Windows 10 / 11 x64):**
+              - **Microsoft Store (موصى به — موقّع رسمياً من مايكروسوفت وتحديث تلقائي):** [تثبيت من Microsoft Store (`9NRZGZVFF83W`)](https://apps.microsoft.com/detail/9NRZGZVFF83W)
+              - المثبّت السريع (NSIS عربي/إنجليزي): `Waraqa_*_x64-setup.exe`
               - مثبّت MSI: `Waraqa_*_x64_en-US.msi`
               - النسخة المحمولة دون تثبيت: `waraqa-*-windows-x64-portable.zip`
-              - *(ملاحظة: قبل تفعيل شهادة SignPath، قد يظهر تنبيه Windows SmartScreen؛ اضغط «مزيد من المعلومات / More info» ثم «التشغيل على أي حال / Run anyway»)*
+              - حزمة Microsoft Store (`MSIX` غير موقّعة للرفع إلى Partner Center): `Waraqa_*_x64.msix`
+              - *(ملاحظة: التثبيت عبر Microsoft Store موقّع من مايكروسوفت دون أي تحذير SmartScreen؛ أما للمثبّت المباشر من GitHub إن ظهر تنبيه SmartScreen فاضغط «مزيد من المعلومات / More info» ثم «التشغيل على أي حال / Run anyway»)*
             - **لينكس (Linux x64):**
               - `*.AppImage` (تعمل على أغلب التوزيعات: `chmod +x Waraqa*.AppImage && ./Waraqa*.AppImage`)
               - `*.deb` لتوزيعات Ubuntu / Debian (`sudo apt install ./Waraqa*.deb`)
